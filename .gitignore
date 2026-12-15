@@ -7,3 +7,7 @@ venv/
 reports/*.json
 reports/*.md
 reports/issue_detail.md
+reports/cloud-browser/
+# committed baselines the cloud checks diff against (see tools/cloud_browser_check.py)
+!reports/render-baseline.json
+!reports/feed-baseline.json

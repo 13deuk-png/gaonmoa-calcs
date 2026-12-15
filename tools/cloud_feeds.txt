@@ -1,0 +1,6 @@
+# Public feed endpoints for the read-only cloud feed monitor (one per line).
+# Only public RSS/sitemap endpoints that need no login and no API key.
+# Add official public feeds here; never add login, token, or query-secret URLs.
+https://gaonmoa.com/sitemap.xml
+https://trends.google.com/trending/rss?geo=KR
+https://www.ppomppu.co.kr/rss.php?id=freeboard

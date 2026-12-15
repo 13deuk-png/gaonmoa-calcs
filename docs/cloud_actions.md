@@ -9,6 +9,8 @@ private `buzz` repository (private Free plan ≈ 2,000 Linux minutes/month).
 |---|---|---|---|
 | `daily-site-check.yml` | daily 09:17 KST + manual | sitemap 200 check, internal links, title/canonical, JSON-LD & meta warnings, new/removed URL diff vs `reports/sitemap-baseline.txt`; IndexNow-submits changed URLs; artifact + step summary; one deduplicated Issue on errors/new pages | `INDEXNOW_KEY` optional (see below) |
 | `weekly-rank-check.yml` | Mondays 10:23 KST + manual | Best-effort public SERP snapshot (Bing/DDG) for `tools/keywords.txt`: found position / not found / blocked, plus a `site:` estimate. Report only, never fails the run | none |
+| `cloud-browser.yml` (render job) | daily 09:37 KST + manual | Headless-Chromium render of every `reports/sitemap-baseline.txt` page via `tools/cloud_browser_check.py`: HTTP/title, h1, console errors, navigation timings, text-hash diff vs `reports/render-baseline.json`; viewport screenshots for `tools/cloud_key_pages.txt`; public feed monitor (`tools/cloud_feeds.txt` vs `reports/feed-baseline.json`); best-effort Lighthouse performance on `/`, `/loan`, `/bmi`. Artifact (14d) + summary; deduplicated Issue on HTTP/title errors | none |
+| `cloud-browser.yml` (serp job) | Mondays 11:47 KST + manual | Rendered public SERP (Bing → DDG fallback): top-20 results, gaonmoa.com position, blocked/not-found. Best effort, exit 0 | none |
 
 ## IndexNow secret (owner / master-claude step)
 
@@ -41,10 +43,39 @@ sessions, or local assets stay in `13deuk-png/buzz` (daily 1× ≈ 60–120
 of the ≈2,000 private minutes/month). Company documents and personal
 secrets never go to either cloud job.
 
+## Cloud browser checks (Playwright)
+
+`cloud-browser.yml` moves the browser work off the local PC entirely:
+headless Chromium runs on GitHub's runners, so local RAM/CPU load is 0.
+Hard rules baked into `tools/cloud_browser_check.py`:
+
+- **Public pages only.** The script rejects non-https URLs, login/auth
+  paths, and account hosts (`assert_allowed_url`); render mode only
+  visits `gaonmoa.com`. Personal-account logins, cookies, and passwords
+  are never used in the cloud — logged-in work stays on the local browser.
+- **No CAPTCHA solving or bypass.** Blocked SERP/pages are reported as
+  `blocked` and left alone.
+- **No secrets.** The jobs need none; nothing secret is printed.
+
+Baselines are committed reviews, refreshed by PR after a reviewed deploy:
+
+```bash
+python3 tools/cloud_browser_check.py --mode render --write-baseline   # reports/render-baseline.json
+python3 tools/cloud_browser_check.py --mode feeds --write-baseline    # reports/feed-baseline.json
+```
+
+Screenshot note: PNG pixels differ between machines (fonts), so the
+committed regression signal is the normalized text/title/h1 hash above;
+screenshots are evidence in the 14-day artifact, and their recorded
+size/dimensions catch blank-render failures.
+
 ## Local run
 
 ```bash
 python3 tools/site_check.py --max-urls 5
 python3 tools/indexnow_submit.py --dry-run --from-report reports/latest.json
 python3 tools/rank_check.py --limit 2
+python3 tools/cloud_browser_check.py --mode render --limit 5 --channel chrome
+python3 tools/cloud_browser_check.py --mode serp --limit 2 --channel chrome
+python3 tools/cloud_browser_check.py --mode feeds
 ```

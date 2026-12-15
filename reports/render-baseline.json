@@ -1,0 +1,762 @@
+{
+  "https://gaonmoa.com/": {
+    "h1": 1,
+    "text_hash": "b47c5ba3f3f60a73",
+    "title": "가온모아(gaonmoa.com) — 2026 생활·금융·부동산·세무 계산기 86종 & 가이드 허브"
+  },
+  "https://gaonmoa.com/about": {
+    "h1": 1,
+    "text_hash": "397ed8229ec113bd",
+    "title": "가온모아 소개 — 2026 생활·금융·부동산·세무 계산기 & 가이드 허브 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/acquisition_tax": {
+    "h1": 1,
+    "text_hash": "cc483f16dfcc581e",
+    "title": "2026 부동산 취득세 계산기 — 주택수·100㎡ 비도시 읍면·생애최초 300만·면세점 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/age": {
+    "h1": 1,
+    "text_hash": "4934978ca982dc69",
+    "title": "2026 만 나이 계산기 — 연 나이·12간지 띠·다음 생일 D-day | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/alcohol_bac": {
+    "h1": 1,
+    "text_hash": "0fb0d9cf09ec69fc",
+    "title": "2026 음주 알코올 분해시간·위드마크 BAC 참고 계산기 — 운전판단 금지 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/annual_leave": {
+    "h1": 1,
+    "text_hash": "1b6f246f56e65cd0",
+    "title": "2026 연차수당·연차 개수 계산기 — 입사일 기준 발생일수·미사용 수당 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/auto_installment": {
+    "h1": 1,
+    "text_hash": "62f238f007f5f43e",
+    "title": "자동차 할부 계산기 — 차량가·선수금·기간·금리로 월 납입금과 총 이자 확인 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/avg_wage": {
+    "h1": 1,
+    "text_hash": "a9fdf60e0aa3e648",
+    "title": "2026 평균임금 계산기 — 퇴직 전 3개월 임금·상여금·연차수당 3/12 가산·통상임금 비교 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/bmi": {
+    "h1": 1,
+    "text_hash": "3e7473e92005f959",
+    "title": "2026 BMI 체질량지수 계산기 — 대한비만학회 비만도·정상체중 범위 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/bmr_tdee": {
+    "h1": 1,
+    "text_hash": "935ab16a6a4b93dd",
+    "title": "2026 기초대사량(BMR)·하루 권장 칼로리(TDEE)·탄단지 계산기 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/body_fat_ideal": {
+    "h1": 1,
+    "text_hash": "2891ddd68331657c",
+    "title": "2026 체지방률(미 해군 공식)·표준체중 계산기 — 줄자 치수 체지방·제지방·BMI 표준체중 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/break_even_point": {
+    "h1": 1,
+    "text_hash": "9e063fae3190fc68",
+    "title": "손익분기점(BEP) 계산기 — 고정비·개당 기여이익 기준 본전 판매량과 매출액 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/brokerage": {
+    "h1": 1,
+    "text_hash": "ec53ab4dd7c32f2a",
+    "title": "2026 부동산 중개보수(복비) 계산기 — 매매·전세·월세 상한요율 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/cagr_rule72": {
+    "h1": 1,
+    "text_hash": "7e3acb25d5d1c397",
+    "title": "연평균 복리수익률(CAGR) 계산기 — 투자 시작액·최종액·기간으로 연평균 성장률과 2배 기간 확인 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/capital_gains": {
+    "h1": 1,
+    "text_hash": "82460cc06f50ef47",
+    "title": "2026 양도소득세 간편 계산기 — 주택 단기세율(70%·60%)·다주택 중과·장특공제 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/car_tax": {
+    "h1": 1,
+    "text_hash": "83d8a9266837b3e9",
+    "title": "2026 자동차 취득세 계산기 (차량 구매 시 1회 납부) — 중고 시가표준액·다자녀·면세점 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/char_counter": {
+    "h1": 1,
+    "text_hash": "fd3991c9d618bac7",
+    "title": "2026 글자수 세기·바이트·원고지 200자 계산기 — 공백 포함·제외·UTF-8·EUC-KR | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/compound": {
+    "h1": 1,
+    "text_hash": "ab7fcecbd6a6c686",
+    "title": "2026 복리·적립식 투자 계산기 — 초기원금+월 적립금 자산 추이 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/contact": {
+    "h1": 1,
+    "text_hash": "96037793d9c1ab28",
+    "title": "문의 안내 — 오류 제보·요율 정정·제휴 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/date_add": {
+    "h1": 1,
+    "text_hash": "ef99ddd3ab9afde6",
+    "title": "2026 날짜 더하기·빼기 계산기 — N일 후 날짜·영업일(평일) 계산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/dday": {
+    "h1": 1,
+    "text_hash": "dd863b9e020079ea",
+    "title": "2026 날짜 D-day·기간 계산기 — 100일·1000일 기념일·평일·주말 일수 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/deposit_saving": {
+    "h1": 1,
+    "text_hash": "19b200712f37f792",
+    "title": "2026 예금·적금 이자 계산기 — 단리·월복리 세후 실수령액 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/discount_margin": {
+    "h1": 1,
+    "text_hash": "ff1be91bb79e8fd0",
+    "title": "2026 할인율·마진율 계산기 — 중복 할인 최종가·판매 순이익·마크업 계산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/dismissal_notice": {
+    "h1": 1,
+    "text_hash": "0eb95442e8955ff2",
+    "title": "2026 해고예고수당 계산기 — 30일 전 예고 안 했을 때 통상임금 30일분 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/dividend_yield": {
+    "h1": 1,
+    "text_hash": "b43b3b0c49ddcae3",
+    "title": "2026 배당수익률·예상 배당금·월 환산 계산기 — 세율 선택·목표 월배당 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/dsr": {
+    "h1": 1,
+    "text_hash": "ab83d27246f01a70",
+    "title": "2026 DSR 계산기 — 총부채원리금상환비율 40%·50% 한도 점검 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/due_date": {
+    "h1": 1,
+    "text_hash": "10ed96930f174543",
+    "title": "2026 출산예정일·임신 주수·삼분기 계산기 — 네겔레 법칙 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/dutch_pay": {
+    "h1": 1,
+    "text_hash": "2ad6db8098b34c4b",
+    "title": "2026 더치페이·N빵·1·2차 차등 정산 계산기 — 회식비·모임비 분담 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/embed": {
+    "h1": 1,
+    "text_hash": "4d59c9ad63cb2880",
+    "title": "가온모아 계산기 임베드 안내 — 블로그·사이트에 위젯 붙이는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/ev_charge_cost": {
+    "h1": 1,
+    "text_hash": "1aca3bb50f9ea622",
+    "title": "전기차 충전비 비교 계산기 — 전비·충전단가와 휘발유 연비·유가로 월 충전비와 유류비 차이 확인 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/exercise_kcal": {
+    "h1": 1,
+    "text_hash": "b6f652470b4c3b13",
+    "title": "운동별 소모 칼로리 계산기 — METs·체중·운동시간으로 걷기·러닝·자전거 소모 칼로리 추정 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/free_sample": {
+    "h1": 1,
+    "text_hash": "9a80801c966bb6f7",
+    "title": "무료 샘플 템플릿 다운로드 — 경비정산서·월간 가계부·재고관리표 엑셀 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/freelancer_tax": {
+    "h1": 1,
+    "text_hash": "8945a7ae1dc8fc02",
+    "title": "2026 프리랜서 3.3% 원천징수 계산기 — 세전·세후 실수령액 역산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/fuel_cost": {
+    "h1": 1,
+    "text_hash": "b6e1c2a6f2521c04",
+    "title": "2026 자동차 연비·주유비·유류비·1km당 비용 계산기 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/fx_unit_calc": {
+    "h1": 1,
+    "text_hash": "23c29e0dc17239ef",
+    "title": "2026 해외직구·여행 단순 환율 환산·해외결제 수수료 비교기 — USD·JPY·EUR | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/gift_tax": {
+    "h1": 1,
+    "text_hash": "56134052e537db45",
+    "title": "2026 증여세 계산기 — 50만 미만 면세·세대생략 30%/40% 검증·혼인출산 1억 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/gpa_converter": {
+    "h1": 1,
+    "text_hash": "7002cc1e7190ce8a",
+    "title": "2026 대학교 학점 계산기·4.5/4.3/4.0/100점 변환기 — 총평점·전공평점 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/": {
+    "h1": 1,
+    "text_hash": "f587fc8c8697f6eb",
+    "title": "2026 계산 가이드 74편 모음 — 계산 방법·법정 기준·유의점 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/acquisition_tax": {
+    "h1": 1,
+    "text_hash": "66a04562ebe03e5b",
+    "title": "2026 부동산 취득세·85㎡·생애최초 감면 계산 방법 및 유의점 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/age": {
+    "h1": 1,
+    "text_hash": "d30646f542dc1ebd",
+    "title": "2026 만 나이 계산 방법·유의점 가이드 — 만 나이 통일법·연 나이 예외 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/alcohol_bac": {
+    "h1": 1,
+    "text_hash": "b3618abe454ee89c",
+    "title": "2026 알코올 분해시간·위드마크 BAC 계산 가이드 — 운전판단 금지 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/annual_leave": {
+    "h1": 1,
+    "text_hash": "9ff24a8f05088058",
+    "title": "2026 연차수당·연차 개수 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/auto_installment": {
+    "h1": 1,
+    "text_hash": "c7706339a95cd1c5",
+    "title": "자동차 할부 계산 가이드 — 차량가·선수금·금리·기간으로 월 납입금과 총 이자 구하는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/bmi": {
+    "h1": 1,
+    "text_hash": "46a2a768543fc504",
+    "title": "2026 BMI 체질량지수 계산 방법·유의점 가이드 — 대한비만학회 기준 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/bmr_tdee": {
+    "h1": 1,
+    "text_hash": "56deed203a4598b3",
+    "title": "2026 기초대사량(BMR)·하루 권장 칼로리(TDEE) 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/body_fat_ideal": {
+    "h1": 1,
+    "text_hash": "1275f4765d714655",
+    "title": "2026 체지방률(미 해군 공식)·표준체중 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/break_even_point": {
+    "h1": 1,
+    "text_hash": "fcfd37355a0eb155",
+    "title": "손익분기점(BEP) 계산 가이드 — 고정비·개당 기여이익 기준 본전 판매량 구하는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/brokerage": {
+    "h1": 1,
+    "text_hash": "4beabd05768443f1",
+    "title": "부동산 중개보수 상한요율·월세 환산 계산 방법 및 유의점 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/cagr_rule72": {
+    "h1": 1,
+    "text_hash": "83b6da5b5dbde3b2",
+    "title": "연평균 복리수익률(CAGR) 계산 가이드 — 2배 기간과 72의 법칙으로 내 적립금 속도 재는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/capital_gains": {
+    "h1": 1,
+    "text_hash": "a666e6ade3c2c787",
+    "title": "2026 양도소득세 계산 방법·유의점 가이드 — 단기 70%/60%·다주택 중과·장특공제 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/car_tax": {
+    "h1": 1,
+    "text_hash": "f409d4e930152a30",
+    "title": "2026 자동차 취득세 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/char_counter": {
+    "h1": 1,
+    "text_hash": "f82b3c58342079ea",
+    "title": "2026 글자수 세기·바이트·원고지 200자 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/compound": {
+    "h1": 1,
+    "text_hash": "49850d769ef2fb94",
+    "title": "2026 복리·적립식 투자 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/dday": {
+    "h1": 1,
+    "text_hash": "f66706b56af69a6b",
+    "title": "2026 날짜 D-day·기간 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/deposit_saving": {
+    "h1": 1,
+    "text_hash": "e88dc8d99112d788",
+    "title": "예금·적금 단리·월복리 이자 및 15.4% 과세 계산 방법·유의점 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/discount_margin": {
+    "h1": 1,
+    "text_hash": "51fa118c3f48a94c",
+    "title": "2026 할인율·마진율·마크업 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/dividend_yield": {
+    "h1": 1,
+    "text_hash": "771eff12e733e6f8",
+    "title": "2026 배당수익률·예상 배당금·월 환산 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/dsr": {
+    "h1": 1,
+    "text_hash": "7f4fa9297c7dfa22",
+    "title": "2026 DSR 40%·50% 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/due_date": {
+    "h1": 1,
+    "text_hash": "177e23eba4757369",
+    "title": "2026 출산예정일·임신 주수·삼분기 계산 가이드 — 네겔레 법칙 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/dutch_pay": {
+    "h1": 1,
+    "text_hash": "a3a5a2eec5495b83",
+    "title": "2026 더치페이·N빵·1·2차 차등 정산 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/ev_charge_cost": {
+    "h1": 1,
+    "text_hash": "b1bdf1128cc3168a",
+    "title": "전기차 충전비 비교 가이드 — kWh당 단가와 휘발유 유가로 월 충전비·유류비 차이 구하는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/exercise_kcal": {
+    "h1": 1,
+    "text_hash": "69e3994407d97aba",
+    "title": "운동 소모 칼로리 계산 가이드 — METs·체중·시간으로 소모 칼로리 추정하는 ACSM 표준식 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/freelancer_tax": {
+    "h1": 1,
+    "text_hash": "7328f4f5254a5d93",
+    "title": "프리랜서 3.3% 원천징수 정산·역산 방법 및 유의점 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/fuel_cost": {
+    "h1": 1,
+    "text_hash": "a6e789ea1fbb78dc",
+    "title": "2026 자동차 연비·주유비·유류비·1km당 비용 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/fx_unit_calc": {
+    "h1": 1,
+    "text_hash": "87172b68c06805ce",
+    "title": "2026 해외직구·여행 환율 환산·해외결제 수수료 비교 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/gift_tax": {
+    "h1": 1,
+    "text_hash": "19040bcf2ba02dc0",
+    "title": "2026 증여세 계산 방법·유의점 가이드 — 50만 면세·세대생략·혼인출산 1억 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/gpa_converter": {
+    "h1": 1,
+    "text_hash": "94027415361e6730",
+    "title": "2026 대학교 학점 계산·4.5/4.3/4.0/100점 변환 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/health_insurance": {
+    "h1": 1,
+    "text_hash": "73f12befbff481ad",
+    "title": "2026 건강보험료 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/hourly_to_salary": {
+    "h1": 1,
+    "text_hash": "b4e91aabc5bc3076",
+    "title": "2026 시급·일급→월급·연봉 세전 환산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/irp_sim": {
+    "h1": 1,
+    "text_hash": "748ed50ba9ebea86",
+    "title": "2026 퇴직연금 IRP 수익·세액공제 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/jeonse_simple_interest": {
+    "h1": 1,
+    "text_hash": "f7a891440d95f999",
+    "title": "2026 전세자금 월 이자·일 이자·금리민감도 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/jeonse_wolse": {
+    "h1": 1,
+    "text_hash": "e6ad6ad41bfd9f6e",
+    "title": "2026 전월세 전환율 계산 방법·유의점 가이드 — 법정 상한 확인 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/loan": {
+    "h1": 1,
+    "text_hash": "486fe46afb28e3cc",
+    "title": "2026 대출 이자·상환방식별 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/loan_schedule": {
+    "h1": 1,
+    "text_hash": "a3f5eedf640ee774",
+    "title": "2026 대출 상환 스케줄(원리금균등 vs 원금균등) 비교·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/menu_cost_rate": {
+    "h1": 1,
+    "text_hash": "7731860b0156672f",
+    "title": "메뉴 원가율 계산 가이드 — 재료비·포장비 합산 원가와 목표 원가율로 적정 판매가 구하는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/mortgage_compare": {
+    "h1": 1,
+    "text_hash": "38dd15a6691487c5",
+    "title": "2026 주담대 금리 비교·갈아타기 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/national_pension": {
+    "h1": 1,
+    "text_hash": "2492a9b078a3ed12",
+    "title": "2026 국민연금 예상 수령액 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/one_rm_calc": {
+    "h1": 1,
+    "text_hash": "192b9b702abf489f",
+    "title": "1RM 계산 가이드 — 지금 드는 무게와 반복 횟수로 1회 최대중량과 훈련 중량 구하는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/ovulation_cycle": {
+    "h1": 1,
+    "text_hash": "94b4774d338c7d18",
+    "title": "배란일·가임기 계산 가이드 — 마지막 생리 시작일과 평균 주기로 배란일 추정하는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/parcel_volume_weight": {
+    "h1": 1,
+    "text_hash": "5f2801e1d03681a3",
+    "title": "2026 택배 부피무게·박스 세변의 합 규격 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/percent_calc": {
+    "h1": 1,
+    "text_hash": "ea07d3e4227c52be",
+    "title": "2026 퍼센트·증감률·비율 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/pet_age_calc": {
+    "h1": 1,
+    "text_hash": "0924679bb422f67e",
+    "title": "반려동물 사람 나이 환산 가이드 — 나이와 체급 구간으로 강아지·고양이를 사람 나이로 바꾸는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/power_kwh_cost": {
+    "h1": 1,
+    "text_hash": "2aa227fccfe477ec",
+    "title": "2026 소비전력(W)·전기사용량(kWh)·단순 전기요금 계산 가이드 — 누진제 제외 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/prorated_salary": {
+    "h1": 1,
+    "text_hash": "96455c3fde03e71f",
+    "title": "월급 일할계산 방법 3가지(역일·30일·소정근로일) 및 근로기준법 유의점 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/protein_intake": {
+    "h1": 1,
+    "text_hash": "206691cae22c7522",
+    "title": "단백질 섭취량 계산 가이드 — 체중과 목적별 계수로 하루 단백질(g)과 끼니당 배분량 구하는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/pyeong": {
+    "h1": 1,
+    "text_hash": "ff6047c5bf48798b",
+    "title": "2026 평수↔제곱미터(㎡) 면적 환산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/ring_shoe_size": {
+    "h1": 1,
+    "text_hash": "a56ff7f2cb40c312",
+    "title": "반지 호수·신발 사이즈 변환 가이드 — 손가락 둘레와 발길이로 호수와 EU·US 사이즈 환산하는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/running_pace": {
+    "h1": 1,
+    "text_hash": "5b15020dcb88a366",
+    "title": "러닝 페이스 계산 가이드 — 완주시간에서 km당 페이스와 속도를 구하고 목표 페이스로 역산하는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/salary": {
+    "h1": 1,
+    "text_hash": "9be2bcb509a21f35",
+    "title": "2026 연봉 실수령액 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/saving_goal_reverse": {
+    "h1": 1,
+    "text_hash": "bad0dd78f8dda2f2",
+    "title": "2026 목표 저축액 월 납입액 역산 방법·유의점 가이드 (단리·월복리) | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/saving_maturity": {
+    "h1": 1,
+    "text_hash": "66d157f239a751b8",
+    "title": "적금 만기 수령액 계산 방법·단리·월복리 및 과세 유형별 유의점 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/seller_net_profit": {
+    "h1": 1,
+    "text_hash": "4dba3016e6e54174",
+    "title": "온라인 판매 순수익 계산 가이드 — 판매가에서 수수료·배송비·광고비를 빼고 개당 순이익 구하는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/severance": {
+    "h1": 1,
+    "text_hash": "de7324d4ac18841c",
+    "title": "2026 퇴직금 평균임금 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/sleep_cycle": {
+    "h1": 1,
+    "text_hash": "60c88300fe1f4ca6",
+    "title": "2026 적정 수면시간·기상시간 계산 가이드 — 90분 수면주기 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/stock_avg_price": {
+    "h1": 1,
+    "text_hash": "25ed1670b0028bad",
+    "title": "2026 주식 물타기·평단가·본전 수익률 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/stock_profit_target": {
+    "h1": 1,
+    "text_hash": "7dcd534c1929444d",
+    "title": "주식 목표가 계산 가이드 — 매수가·수수료 반영 본전가와 목표 수익률 매도가 구하는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/unemployment": {
+    "h1": 1,
+    "text_hash": "c5a328334872d45d",
+    "title": "2026 실업급여 상·하한액 계산 방법 및 유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/unit_converter": {
+    "h1": 1,
+    "text_hash": "c9c567d551a814dc",
+    "title": "2026 단위 변환(길이·무게·면적) 환산 기준·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/unit_price_compare": {
+    "h1": 1,
+    "text_hash": "3803fca3915f69bf",
+    "title": "2026 마트·온라인 100g·100ml·1개당 단가 비교 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/vat": {
+    "h1": 1,
+    "text_hash": "a4d5a186aeaaa5fc",
+    "title": "2026 부가가치세 10% 정산·역산 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/water_intake": {
+    "h1": 1,
+    "text_hash": "e8e6cdbccbc1707f",
+    "title": "하루 물 섭취량 계산 가이드 — 체중×30~35ml와 운동 보정으로 하루 권장 범위 구하는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/weekly_holiday": {
+    "h1": 1,
+    "text_hash": "ecd538221b50b2c6",
+    "title": "2026 주휴수당 계산 방법·유의점 가이드 — 최저시급 10,320원 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/work_time_sum": {
+    "h1": 1,
+    "text_hash": "1bbdbe703b3f9ccb",
+    "title": "2026 근무시간·휴게차감·시분초 합산 계산 방법·유의점 가이드 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/guides/youth_savings_maturity": {
+    "h1": 1,
+    "text_hash": "2df7273b4171ccb0",
+    "title": "청년도약계좌 만기 수령액 가이드 — 월 납입액·정부기여금·금리로 60개월 만기 금액 구하는 법 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/health_insurance": {
+    "h1": 1,
+    "text_hash": "a09dd3f22e84e50a",
+    "title": "2026 건강보험료 계산기 — 7.19%·상한 9,183,480원·하한 20,160원 반영 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/hourly_to_salary": {
+    "h1": 1,
+    "text_hash": "e2d30ff6104a8aef",
+    "title": "2026 시급·일급→월급·연봉 단순 환산기 — 세전 기준(세금 제외) | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/income_tax": {
+    "h1": 1,
+    "text_hash": "dd3a9db113f627b6",
+    "title": "2026 종합소득세 간이 계산기 — 과세표준 6~45% 누진세율·지방소득세·납부·환급 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/inheritance_tax": {
+    "h1": 1,
+    "text_hash": "8ea6f5cba2ddc2a3",
+    "title": "2026 상속세 계산기 — 일괄공제 5억·배우자공제·금융재산공제 반영 예상세액 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/irp_sim": {
+    "h1": 1,
+    "text_hash": "e6ff8d0a2cab46c0",
+    "title": "2026 퇴직연금 IRP 수익·세액공제 시뮬레이터 — 연 900만 한도·복리 적립 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/jeonse_simple_interest": {
+    "h1": 1,
+    "text_hash": "f62623adda2c9fb0",
+    "title": "2026 전세자금 월 이자·일 이자·금리민감도 단순 계산기 — 만기일시상환 기준 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/jeonse_wolse": {
+    "h1": 1,
+    "text_hash": "06238d11ce8d5388",
+    "title": "2026 전월세 전환율 계산기 — 전세→월세·월세→전세·법정 상한 확인 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/loan": {
+    "h1": 1,
+    "text_hash": "b04052135642f0ca",
+    "title": "2026 대출 이자 계산기 — 원리금균등·원금균등·만기일시 상환표 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/loan_schedule": {
+    "h1": 1,
+    "text_hash": "ec46c9f1129c5196",
+    "title": "2026 대출 상환 스케줄 계산기 — 원리금균등 vs 원금균등 회차별 상환표·총이자 비교 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/menu_cost_rate": {
+    "h1": 1,
+    "text_hash": "05fb039671c4df33",
+    "title": "메뉴 원가율 계산기 — 재료비·포장비 합산 원가와 목표 원가율 기준 적정 판매가 역산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/military_discharge": {
+    "h1": 1,
+    "text_hash": "1c8aaedb4af6fb0a",
+    "title": "2026 전역일 계산기 — 육군·해병 18개월·해군 20개월·공군 21개월 복무기간 전역일·남은 일수 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/mortgage_compare": {
+    "h1": 1,
+    "text_hash": "f7d91b33cf59d136",
+    "title": "2026 주담대 금리 비교·갈아타기 계산기 — A안 vs B안 월 납입액·총이자·손익분기 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/national_pension": {
+    "h1": 1,
+    "text_hash": "a8604dfa3e7d0b99",
+    "title": "2026 국민연금 예상 수령액 모의 계산기 — A값 319만·제53조 상한 반영 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/one_rm_calc": {
+    "h1": 1,
+    "text_hash": "d606d0e7bded1802",
+    "title": "1RM 계산기 — 지금 드는 무게와 반복 횟수로 1회 최대중량과 %별 훈련 중량 추정 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/overtime_pay": {
+    "h1": 1,
+    "text_hash": "947444e4c1b58530",
+    "title": "2026 연장·야간·휴일근로수당 계산기 — 통상시급 1.5배·야간 0.5 가산·휴일 8시간 초과 2배 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/ovulation_cycle": {
+    "h1": 1,
+    "text_hash": "0501f2fa4b712d6a",
+    "title": "배란일·가임기 계산기 — 마지막 생리 시작일과 평균 주기로 다음 생리예정일·배란일 추정 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/parcel_volume_weight": {
+    "h1": 1,
+    "text_hash": "912f1ca400d9de22",
+    "title": "2026 택배 부피무게·박스 세변의 합 규격 계산기 — 5000·6000 제수·CBM 계산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/parental_leave": {
+    "h1": 1,
+    "text_hash": "2fd102c4331dbfcf",
+    "title": "2026 육아휴직 급여 계산기 — 첫 3개월 월 250만 원 상한·사후지급금 폐지 반영 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/percent_calc": {
+    "h1": 1,
+    "text_hash": "861b50ec71ac939b",
+    "title": "2026 퍼센트·증감률·비율 4종 통합 계산기 — 비중·변화율·원값 역산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/pet_age_calc": {
+    "h1": 1,
+    "text_hash": "bc22b653a9358016",
+    "title": "반려견·반려묘 사람 나이 환산 계산기 — 나이와 체급 구간으로 사람 나이로 환산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/power_kwh_cost": {
+    "h1": 1,
+    "text_hash": "8b86c818f4d0b0f4",
+    "title": "2026 소비전력(W)·전기사용량(kWh)·단순 전기요금 계산기 — 누진제 제외 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/prepayment_fee": {
+    "h1": 1,
+    "text_hash": "047b04552456c893",
+    "title": "2026 대출 중도상환수수료 계산기 — 상환금액×요율×잔존기간 비율 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/privacy": {
+    "h1": 1,
+    "text_hash": "cf6b6b767e4e0268",
+    "title": "개인정보처리방침 — 쿠키·광고 및 브라우저 로컬 처리 안내 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/property_tax": {
+    "h1": 1,
+    "text_hash": "fbe4e0f440709a89",
+    "title": "2026 주택 재산세 계산기 — 공시가격 기준 1세대1주택 특례세율·도시지역분·지방교육세 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/prorated_salary": {
+    "h1": 1,
+    "text_hash": "1c2030d92e43fdc9",
+    "title": "2026 월급 일할계산기 — 역일·30일 고정·소정근로일 3방식 동시 비교 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/protein_intake": {
+    "h1": 1,
+    "text_hash": "a0dfdbd7714edaf7",
+    "title": "단백질 1일 권장 섭취량 계산기 — 체중과 운동 목적별 계수로 하루 단백질(g)과 끼니당 배분량 확인 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/pyeong": {
+    "h1": 1,
+    "text_hash": "e02dda4ee56272c0",
+    "title": "2026 평수↔제곱미터(㎡) 면적 계산기 — 59㎡·84㎡ 아파트 평수 환산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/rent_tax_credit": {
+    "h1": 1,
+    "text_hash": "1a5563f55551d5e2",
+    "title": "2026 월세 세액공제 계산기 — 총급여 5,500만 원 이하 17%·8,000만 원 이하 15% | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/retirement_tax": {
+    "h1": 1,
+    "text_hash": "204bd9a25f458fb4",
+    "title": "2026 퇴직소득세 계산기 — 근속연수공제·환산급여공제 반영 퇴직금 세후 실수령액 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/ring_shoe_size": {
+    "h1": 1,
+    "text_hash": "57925e2371f0d701",
+    "title": "반지 호수·신발 사이즈 변환기 — 손가락 둘레(mm)로 반지 호수, 발길이(mm)로 EU·US·UK 신발 사이즈 환산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/running_pace": {
+    "h1": 1,
+    "text_hash": "49efcec427df7166",
+    "title": "러닝 페이스 계산기 — 완주시간에서 km당 페이스·속도를 구하고 페이스로 예상 완주시간 역산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/salary": {
+    "h1": 1,
+    "text_hash": "8a1399735bdc2ee4",
+    "title": "2026 연봉 실수령액 계산기 — 4대보험·세후 월급 바로 확인 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/saving_goal_reverse": {
+    "h1": 1,
+    "text_hash": "b5eda63a56ffeee6",
+    "title": "2026 목표 저축액 월 납입액 역산 계산기 — 단리·월복리 적금 플랜 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/saving_maturity": {
+    "h1": 1,
+    "text_hash": "665d35f6cdf58293",
+    "title": "2026 적금 만기 수령액 계산기 — 단리·월복리 세후 이자·월별 누적표 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/seller_net_profit": {
+    "h1": 1,
+    "text_hash": "3873056dc3703f18",
+    "title": "온라인 판매 순수익 계산기 — 판매가·매입가·플랫폼 수수료율·배송비 반영 개당 순마진 확인 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/severance": {
+    "h1": 1,
+    "text_hash": "bf04fe2651c427b5",
+    "title": "2026 퇴직금 계산기 — 3개월 평균임금·상여금·연차수당 반영 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/sleep_cycle": {
+    "h1": 1,
+    "text_hash": "3fd1bbfe7d533637",
+    "title": "2026 적정 수면시간·기상시간 계산기 — 90분 수면주기 역산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/stock_avg_price": {
+    "h1": 1,
+    "text_hash": "f841e9fb0c61334a",
+    "title": "2026 주식 물타기·평단가·본전 수익률 계산기 — 다회 분할매수 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/stock_profit_target": {
+    "h1": 1,
+    "text_hash": "eed13240114f78e9",
+    "title": "주식 매도 손익·목표가 계산기 — 매수가·수량·수수료 반영 손절·익절 목표가와 본전가 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/terms": {
+    "h1": 1,
+    "text_hash": "f047d7b3c1624976",
+    "title": "이용약관 및 면책 고지 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/unemployment": {
+    "h1": 1,
+    "text_hash": "9110fd532404c430",
+    "title": "2026 실업급여(구직급여) 계산기 — 상한 68,100원·하한 66,048원 반영 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/unit_converter": {
+    "h1": 1,
+    "text_hash": "8f4d098de057923e",
+    "title": "2026 단위 변환기 — 길이·무게·면적(mm·inch·ft·lb·근·㎡·평·ha·acre) 양방향 환산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/unit_price_compare": {
+    "h1": 1,
+    "text_hash": "a8941977988930a2",
+    "title": "2026 마트·온라인 단가 비교 계산기 — 100g·100ml·1개당 단가 계산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/vat": {
+    "h1": 1,
+    "text_hash": "0b137a2930f3ad31",
+    "title": "2026 부가가치세 계산기 — 공급가액·부가세 10%·합계금액 역산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/water_intake": {
+    "h1": 1,
+    "text_hash": "51bc7733304a660e",
+    "title": "하루 권장 물 섭취량 계산기 — 체중과 운동시간으로 하루 물(ml)·컵 수 환산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/weekly_holiday": {
+    "h1": 1,
+    "text_hash": "23d19f8756b71745",
+    "title": "2026 주휴수당 계산기 — 최저시급 10,320원 기준 주급·월급 계산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/work_time_sum": {
+    "h1": 1,
+    "text_hash": "886075c039ca9d73",
+    "title": "2026 근무시간·휴게차감·시분초 합산 계산기 — 출퇴근 누적·영상 시간 합산 | 가온모아(gaonmoa.com)"
+  },
+  "https://gaonmoa.com/youth_savings_maturity": {
+    "h1": 1,
+    "text_hash": "285c789cebe019b3",
+    "title": "청년도약계좌 만기 수령액 계산기 — 월 납입액·정부기여금·금리 기준 60개월 만기 예상액 | 가온모아(gaonmoa.com)"
+  }
+}
