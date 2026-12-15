@@ -1,0 +1,97 @@
+name: daily-site-check
+
+# Runs on the PUBLIC repo (13deuk-png/gaonmoa-calcs): standard runners are
+# free/unlimited for public repositories, so this daily job costs 0 minutes
+# of the private-repo quota. No secrets are required for the check itself;
+# IndexNow uses the INDEXNOW_KEY repository secret only if it is set.
+# Secrets are never echoed. Results: artifact + step summary + one issue
+# (deduplicated by title) when errors or new sitemap URLs appear.
+on:
+  schedule:
+    - cron: "17 0 * * *" # 09:17 KST daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: daily-site-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Site check (sitemap, links, canonical, schema)
+        id: site
+        run: python3 tools/site_check.py --out reports/latest.json --md-out reports/summary.md
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-check-${{ github.run_id }}
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Submit changed URLs to IndexNow
+        if: success()
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: python3 tools/indexnow_submit.py --from-report reports/latest.json
+
+      - name: Decide whether an issue is needed
+        id: decide
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          pathlib.Path("reports").mkdir(parents=True, exist_ok=True)
+          p = pathlib.Path("reports/latest.json")
+          need = "false"
+          detail = []
+          if p.exists():
+              r = json.loads(p.read_text(encoding="utf-8"))
+              if r.get("errors"):
+                  need = "true"
+                  detail += [f"- ERROR {e['url']} — {e['error']}" for e in r["errors"][:20]]
+              if r.get("new_urls"):
+                  need = "true"
+                  detail += [f"- NEW {u}" for u in r["new_urls"][:20]]
+                  detail.append("- New URLs above are IndexNow candidates; refresh reports/sitemap-baseline.txt in a PR after a deploy.")
+          pathlib.Path("reports/issue_detail.md").write_text("\n".join(detail), encoding="utf-8")
+          import os
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"need={need}\n")
+          PY
+
+      - name: Open or comment issue
+        if: always() && steps.decide.outputs.need == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="daily site check: errors or new pages (gaonmoa.com)"
+          detail=$(cat reports/issue_detail.md 2>/dev/null || true)
+          body="Daily check found errors and/or new sitemap URLs.
+          Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+
+          ${detail}"
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body";
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi
+
+      - name: Step summary
+        if: always()
+        run: |
+          {
+            echo "## daily-site-check"
+            cat reports/summary.md 2>/dev/null || echo "no report produced"
+          } >> "$GITHUB_STEP_SUMMARY"

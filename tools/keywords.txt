@@ -1,0 +1,19 @@
+# Public SERP check keywords (one per line). Generic calculator queries for
+# pages that exist on gaonmoa.com as of 2026-12-15. Keep this list small:
+# the weekly job is rate-limited by public search engines.
+연봉 실수령액 계산기
+대출 이자 계산기
+퇴직금 계산기
+주휴수당 계산기
+전월세 전환율 계산기
+실업급여 계산기
+중개보수 계산기
+예적금 이자 계산기
+부동산 취득세 계산기
+프리랜서 3.3% 세금 계산기
+연차수당 계산기
+부가세 계산기
+증여세 계산기
+복리 계산기
+평수 ㎡ 변환 계산기
+BMI 계산기

@@ -1,0 +1,48 @@
+name: weekly-rank-check
+
+# Public-repo job (free/unlimited runners). Best-effort public SERP snapshot
+# only — this does NOT replace Google Search Console / Naver Search Advisor,
+# which need owner OAuth and are therefore not automated here.
+# Exit code stays 0 unless --strict is added; blocked results are reported,
+# not treated as site failures.
+on:
+  schedule:
+    - cron: "23 1 * * 1" # Mondays 10:23 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-rank-check
+  cancel-in-progress: false
+
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Public SERP check
+        run: python3 tools/rank_check.py --keywords tools/keywords.txt --out reports/rank_latest.json --md-out reports/rank_summary.md
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rank-check-${{ github.run_id }}
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Step summary
+        if: always()
+        run: |
+          {
+            echo "## weekly-rank-check (public SERP, best effort)"
+            cat reports/rank_summary.md 2>/dev/null || echo "no report produced"
+          } >> "$GITHUB_STEP_SUMMARY"
