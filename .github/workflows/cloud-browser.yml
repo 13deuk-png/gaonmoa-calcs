@@ -1,0 +1,163 @@
+name: cloud-browser
+
+# Cloud headless-Chromium checks on this PUBLIC repo (standard runners are
+# free here), so these jobs do not use the local PC browser/RAM at all.
+# Public pages only: no logins, no cookies, no credentials, no CAPTCHA
+# solving/bypass (blocked pages are reported, not worked around).
+# No secrets are required. Results: artifacts + step summaries; the render
+# job opens/comments one deduplicated Issue when HTTP/title errors appear.
+on:
+  schedule:
+    - cron: "37 0 * * *" # 09:37 KST daily (render + feeds)
+    - cron: "47 2 * * 1" # Mondays 11:47 KST (rendered SERP)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Which job to run manually"
+        type: choice
+        options: [all, render, serp]
+        default: all
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: cloud-browser-${{ github.workflow }}-${{ github.event.schedule || inputs.mode || 'dispatch' }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: >-
+      github.event.schedule == '37 0 * * *' ||
+      inputs.mode == 'all' || inputs.mode == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright (cached browser download when possible)
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tools/requirements-cloud.txt', 'tools/cloud_browser_check.py') }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+      - name: Set up Playwright Chromium
+        run: |
+          python3 -m pip install -q -r tools/requirements-cloud.txt
+          if [ "${{ steps.pw.outputs.cache-hit }}" != "true" ]; then
+            python3 -m playwright install --with-deps chromium
+          else
+            python3 -m playwright install-deps chromium || true
+          fi
+      - name: Render check (all sitemap-baseline pages, headless Chromium)
+        id: render
+        run: python3 tools/cloud_browser_check.py --mode render
+      - name: Public feed monitor (read-only)
+        if: always()
+        run: python3 tools/cloud_browser_check.py --mode feeds
+      - name: Lighthouse (performance, key pages; best effort)
+        if: always()
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Lighthouse runs
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p reports/cloud-browser
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -z "$CHROME_BIN" ]; then
+            echo "No system Chrome on this runner; skipping Lighthouse (render timings are in latest.json)."
+            exit 0
+          fi
+          for p in "/" "/loan" "/bmi"; do
+            slug="$(echo "$p" | sed 's#^/##; s#/$##; s#/#-#g')"; [ -z "$slug" ] && slug=home
+            npx --yes lighthouse@latest "https://gaonmoa.com$p" \
+              --only-categories=performance --output=json \
+              --output-path="reports/cloud-browser/lighthouse-$slug.json" \
+              --chrome-flags="--headless=new --no-sandbox" \
+              --quiet || echo "Lighthouse failed for $p (reported in summary, not fatal)"
+          done
+      - name: Fold Lighthouse scores into report
+        if: always()
+        run: python3 tools/cloud_browser_check.py --mode lighthouse
+      - name: Upload report + screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-browser-render-${{ github.run_id }}
+          path: reports/cloud-browser/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Step summary
+        if: always()
+        run: |
+          {
+            cat reports/cloud-browser/summary.md 2>/dev/null || echo "no render summary"
+            echo
+            cat reports/cloud-browser/feeds_summary.md 2>/dev/null || true
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or comment issue on render errors
+        if: always() && steps.render.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="cloud render check: page errors (gaonmoa.com)"
+          detail=$(cat reports/cloud-browser/issue_detail.md 2>/dev/null || true)
+          body="Cloud render check found HTTP/title errors.
+          Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+
+          ${detail}"
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body";
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi
+
+  serp:
+    if: >-
+      (github.event.schedule == '47 2 * * 1') ||
+      inputs.mode == 'all' || inputs.mode == 'serp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright (cached browser download when possible)
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tools/requirements-cloud.txt', 'tools/cloud_browser_check.py') }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+      - name: Set up Playwright Chromium
+        run: |
+          python3 -m pip install -q -r tools/requirements-cloud.txt
+          if [ "${{ steps.pw.outputs.cache-hit }}" != "true" ]; then
+            python3 -m playwright install --with-deps chromium
+          else
+            python3 -m playwright install-deps chromium || true
+          fi
+      - name: Rendered public SERP check (best effort, no CAPTCHA bypass)
+        run: python3 tools/cloud_browser_check.py --mode serp
+      - name: Upload SERP report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-browser-serp-${{ github.run_id }}
+          path: reports/cloud-browser/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Step summary
+        if: always()
+        run: |
+          {
+            echo "## cloud-browser serp (public SERP, best effort)"
+            cat reports/cloud-browser/serp_summary.md 2>/dev/null || echo "no serp summary"
+          } >> "$GITHUB_STEP_SUMMARY"

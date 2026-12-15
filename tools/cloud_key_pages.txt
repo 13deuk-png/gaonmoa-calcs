@@ -1,0 +1,14 @@
+# Key pages that get a viewport screenshot in the cloud render check
+# (one root-relative path per line). Keep small: screenshots are a visual
+# regression aid in the Actions artifact, not a page-by-page archive.
+/about
+/loan
+/salary
+/severance
+/vat
+/freelancer_tax
+/jeonse_wolse
+/brokerage
+/compound
+/bmi
+/pyeong
