@@ -2,6 +2,7 @@
 import importlib.util
 import pathlib
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -42,6 +43,37 @@ class TestSiteCheckParsing(unittest.TestCase):
         links = [site_check.normalize_internal(h, "https://gaonmoa.com/salary") for h in page.links]
         links = [x for x in links if x]
         self.assertEqual(links, ["https://gaonmoa.com/loan", "https://gaonmoa.com/guides/loan"])
+
+
+class TestGoLinks(unittest.TestCase):
+    URL = "https://gaonmoa.com/go/report-set"
+    OUT = "https://payhip.com/b/fWxpy"
+
+    def run_check(self, ours=(302, OUT), outside=200, expected=OUT):
+        with mock.patch.object(site_check, "fetch_redirect", return_value=ours), \
+             mock.patch.object(site_check, "fetch", return_value=(outside, b"")), \
+             mock.patch.object(site_check.time, "sleep"):
+            return site_check.check_go_link(self.URL, expected)[0]
+
+    def test_ok(self):
+        self.assertEqual(self.run_check(), "ok")
+
+    def test_outside_block_is_unchecked(self):
+        for code in (403, 429, 503):
+            self.assertEqual(self.run_check(outside=code), "unchecked")
+
+    def test_outside_gone_is_error(self):
+        for code in (404, 410, 500, 0):
+            self.assertEqual(self.run_check(outside=code), "error")
+
+    def test_our_redirect_must_be_302_to_listed_address(self):
+        self.assertEqual(self.run_check(ours=(404, "")), "error")
+        self.assertEqual(self.run_check(ours=(403, "")), "error")
+        self.assertEqual(self.run_check(ours=(302, "https://evil.example/")), "error")
+        self.assertEqual(self.run_check(expected=None), "error")
+
+    def test_table_lists_report_products(self):
+        self.assertEqual(site_check.load_go_links()[self.URL], self.OUT)
 
 
 class TestIndexNow(unittest.TestCase):

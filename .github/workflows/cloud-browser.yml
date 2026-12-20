@@ -39,7 +39,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Playwright (cached browser download when possible)
-        id: pw
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
@@ -49,11 +48,9 @@ jobs:
       - name: Set up Playwright Chromium
         run: |
           python3 -m pip install -q -r tools/requirements-cloud.txt
-          if [ "${{ steps.pw.outputs.cache-hit }}" != "true" ]; then
-            python3 -m playwright install --with-deps chromium
-          else
-            python3 -m playwright install-deps chromium || true
-          fi
+          # Always run: it is a no-op for browsers already cached, and it
+          # downloads the revision the pinned Playwright expects otherwise.
+          python3 -m playwright install --with-deps chromium
       - name: Render check (all sitemap-baseline pages, headless Chromium)
         id: render
         run: python3 tools/cloud_browser_check.py --mode render
@@ -129,7 +126,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Playwright (cached browser download when possible)
-        id: pw
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
@@ -139,11 +135,9 @@ jobs:
       - name: Set up Playwright Chromium
         run: |
           python3 -m pip install -q -r tools/requirements-cloud.txt
-          if [ "${{ steps.pw.outputs.cache-hit }}" != "true" ]; then
-            python3 -m playwright install --with-deps chromium
-          else
-            python3 -m playwright install-deps chromium || true
-          fi
+          # Always run: it is a no-op for browsers already cached, and it
+          # downloads the revision the pinned Playwright expects otherwise.
+          python3 -m playwright install --with-deps chromium
       - name: Rendered public SERP check (best effort, no CAPTCHA bypass)
         run: python3 tools/cloud_browser_check.py --mode serp
       - name: Upload SERP report
