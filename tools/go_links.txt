@@ -1,0 +1,9 @@
+# /go/ redirect targets checked by tools/site_check.py: <path> <outside URL>
+/go/hc-cashflow https://www.happycampus.com/form-doc/39367616/
+/go/hc-freelancer https://www.happycampus.com/form-doc/39367620/
+/go/kmong-excel https://kmong.com/gig/927267
+/go/kmong-hwp https://kmong.com/gig/902911
+/go/postype https://www.postype.com/@gaonmoa-docs
+/go/report-ebook https://payhip.com/b/VPxTu
+/go/report-forms https://payhip.com/b/ygNBL
+/go/report-set https://payhip.com/b/fWxpy

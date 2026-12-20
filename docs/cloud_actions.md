@@ -12,6 +12,14 @@ private `buzz` repository (private Free plan ≈ 2,000 Linux minutes/month).
 | `cloud-browser.yml` (render job) | daily 09:37 KST + manual | Headless-Chromium render of every `reports/sitemap-baseline.txt` page via `tools/cloud_browser_check.py`: HTTP/title, h1, console errors, navigation timings, text-hash diff vs `reports/render-baseline.json`; viewport screenshots for `tools/cloud_key_pages.txt`; public feed monitor (`tools/cloud_feeds.txt` vs `reports/feed-baseline.json`); best-effort Lighthouse performance on `/`, `/loan`, `/bmi`. Artifact (14d) + summary; deduplicated Issue on HTTP/title errors | none |
 | `cloud-browser.yml` (serp job) | Mondays 11:47 KST + manual | Rendered public SERP (Bing → DDG fallback): top-20 results, gaonmoa.com position, blocked/not-found. Best effort, exit 0 | none |
 
+## /go/ links
+
+The daily check only asks whether our site answers each `/go/` link with a
+302 to the address in `tools/go_links.txt` (update that file in a PR when a
+link is added or changed). An outside 404/410 is an error. An outside bot
+block (401/403/429/503) is recorded as unchecked (확인 못 함), not an error,
+and is never worked around.
+
 ## IndexNow secret (owner / master-claude step)
 
 The IndexNow key file is already live at `https://gaonmoa.com/<key>.txt`

@@ -6,6 +6,9 @@ Checks, against the live site:
   3. each page has <title> and a self canonical on gaonmoa.com
   4. warnings only: missing meta description, missing JSON-LD, h1 count != 1
   5. new/removed sitemap URLs versus a committed baseline file
+  6. /go/ links: our site answers 302 to the address listed in
+     tools/go_links.txt. Outside 404/410 is an error; an outside bot block
+     (401/403/429/503) is recorded as "unchecked", never worked around.
 
 Usage:
   python tools/site_check.py [--base https://gaonmoa.com] \
@@ -33,6 +36,9 @@ from urllib.parse import urljoin, urlparse
 HOST = "gaonmoa.com"
 UA = "gaonmoa-site-check/1.0 (+github-actions public repo)"
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+GO_PREFIX = f"https://{HOST}/go/"
+GO_LINKS = Path(__file__).resolve().parent / "go_links.txt"
+BLOCKED_CODES = (401, 403, 429, 503)
 
 
 def fetch(url: str, timeout: float = 20.0):
@@ -52,6 +58,57 @@ def fetch_retry(url: str):
         time.sleep(2)
         code, body = fetch(url)
     return code, body
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def fetch_redirect(url: str, timeout: float = 20.0):
+    """Return (status, Location) without following the redirect."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with urllib.request.build_opener(_NoRedirect).open(req, timeout=timeout) as r:
+            return r.status, ""
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get("Location") or ""
+    except Exception:
+        return 0, ""
+
+
+def load_go_links(path: Path = GO_LINKS) -> dict:
+    """{our /go/ URL: expected outside URL} from "path url" lines."""
+    table = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        parts = line.split()
+        if len(parts) == 2 and not line.startswith("#"):
+            table[f"https://{HOST}{parts[0]}"] = parts[1]
+    return table
+
+
+def check_go_link(url: str, expected):
+    """Return (state, message); state is "ok", "error" or "unchecked"."""
+    if not expected:
+        return "error", "/go/ link is not listed in tools/go_links.txt"
+    code, location = fetch_redirect(url)
+    if code != 302:
+        time.sleep(2)
+        code, location = fetch_redirect(url)
+    if code != 302:
+        return "error", f"HTTP {code} (expected 302)"
+    if location != expected:
+        return "error", f"302 to unexpected address {location}"
+    code, _ = fetch(location)
+    if code in BLOCKED_CODES:
+        return "unchecked", f"outside site blocked automated access: HTTP {code} {location}"
+    if code != 200:
+        code, _ = fetch_retry(location)
+    if code == 200:
+        return "ok", ""
+    if code in BLOCKED_CODES:
+        return "unchecked", f"outside site blocked automated access: HTTP {code} {location}"
+    return "error", f"outside HTTP {code} {location}"
 
 
 def parse_sitemap(body: bytes, base: str):
@@ -199,10 +256,18 @@ def main(argv=None) -> int:
     # Internal-link targets that are not in the sitemap get one extra probe.
     sitemap_set = set(urls)
     extra = sorted({link for p in pages for link in p["links"]} - sitemap_set)
-    broken_extra = []
-    if extra:
+    broken_extra, unchecked = [], []
+    go_table = load_go_links()
+    for link in (u for u in extra if u.startswith(GO_PREFIX)):
+        state, message = check_go_link(link, go_table.get(link))
+        if state == "error":
+            broken_extra.append({"url": link, "error": message})
+        elif state == "unchecked":
+            unchecked.append({"url": link, "reason": message})
+    others = [u for u in extra if not u.startswith(GO_PREFIX)]
+    if others:
         with ThreadPoolExecutor(max_workers=8) as ex:
-            for link, (extra_code, _) in zip(extra, ex.map(fetch_retry, extra)):
+            for link, (extra_code, _) in zip(others, ex.map(fetch_retry, others)):
                 if extra_code != 200:
                     broken_extra.append({"url": link, "error": f"HTTP {extra_code} (linked, not in sitemap)"})
     errors.extend(broken_extra)
@@ -226,6 +291,7 @@ def main(argv=None) -> int:
         "pages_ok": sum(1 for p in pages if p["status"] == 200),
         "errors": errors,
         "warnings": warnings,
+        "unchecked": unchecked,
         "extra_linked_not_in_sitemap": extra,
         "new_urls": new_urls,
         "removed_urls": removed_urls,
@@ -241,13 +307,17 @@ def main(argv=None) -> int:
         "",
         f"- checked_at: {started}",
         f"- sitemap URLs: {len(urls)} / HTTP 200: {report['pages_ok']}",
-        f"- errors: {len(errors)} / warnings: {len(warnings)}",
+        f"- errors: {len(errors)} / warnings: {len(warnings)} / unchecked: {len(unchecked)}",
         f"- new sitemap URLs vs baseline: {len(new_urls)} / removed: {len(removed_urls)}",
         "",
     ]
     if errors:
         md.append("## Errors\n")
         md += [f"- {e['url']} — {e['error']}" for e in errors[:50]]
+        md.append("")
+    if unchecked:
+        md.append("## Unchecked (확인 못 함)\n")
+        md += [f"- {u['url']} — {u['reason']}" for u in unchecked]
         md.append("")
     if warnings:
         md.append("## Warnings (first 50)\n")
