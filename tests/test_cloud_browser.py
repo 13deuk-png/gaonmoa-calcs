@@ -34,6 +34,13 @@ class TestUrlGuard(unittest.TestCase):
             with self.assertRaises(ValueError, msg=url):
                 cloud.assert_allowed_url(url)
 
+    def test_own_slugs_containing_login_words_allowed(self):
+        for path in ("/password_entropy", "/forms/payroll-register",
+                     "/hwp/qa-password-protect", "/excel/qa-text-split-join"):
+            cloud.assert_allowed_url("https://gaonmoa.com" + path)
+        with self.assertRaises(ValueError):
+            cloud.assert_allowed_url("https://gaonmoa.com/member/join")
+
     def test_account_hosts_rejected(self):
         with self.assertRaises(ValueError):
             cloud.assert_allowed_url("https://accounts.google.com/")

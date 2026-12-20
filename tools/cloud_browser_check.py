@@ -88,7 +88,13 @@ def assert_allowed_url(url: str, allowed_hosts=()) -> str:
     if any(part in host for part in LOGIN_HOST_PARTS):
         raise ValueError(f"login/account host rejected: {url}")
     path = parsed.path.lower()
-    if any(part in path for part in LOGIN_PATH_PARTS):
+    # Our own public pages have slugs like /password_entropy or
+    # /forms/payroll-register, so there only a whole segment counts.
+    if host in ("gaonmoa.com", "www.gaonmoa.com"):
+        is_login = any(seg in LOGIN_PATH_PARTS for seg in path.split("/"))
+    else:
+        is_login = any(part in path for part in LOGIN_PATH_PARTS)
+    if is_login:
         raise ValueError(f"login/auth path rejected: {url}")
     if allowed_hosts and host not in allowed_hosts:
         raise ValueError(f"host not in allowlist {allowed_hosts}: {url}")
