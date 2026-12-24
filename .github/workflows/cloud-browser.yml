@@ -53,7 +53,13 @@ jobs:
           python3 -m playwright install --with-deps chromium
       - name: Render check (all sitemap-baseline pages, headless Chromium)
         id: render
-        run: python3 tools/cloud_browser_check.py --mode render
+        run: |
+          # 2026-12-24: site request budget. Full sweep on Mondays and manual runs; other days ~40 rotating pages (whole site every ~7 days).
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 tools/cloud_browser_check.py --mode render
+          else
+            python3 tools/cloud_browser_check.py --mode render --sample 40
+          fi
       - name: Public feed monitor (read-only)
         if: always()
         run: python3 tools/cloud_browser_check.py --mode feeds

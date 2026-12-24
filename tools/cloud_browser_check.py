@@ -225,10 +225,15 @@ def key_page_paths() -> set[str]:
     return paths
 
 
-def run_render(limit: int, write_baseline: bool, channel: str | None) -> int:
+def run_render(limit: int, write_baseline: bool, channel: str | None, sample: int = 0) -> int:
     from playwright.sync_api import sync_playwright
 
     urls = [u for u in load_lines(BASELINE_URLS)]
+    if sample and sample < len(urls):
+        # 하루치 표본: 정렬한 목록을 sample 개씩 나눈 묶음 중 오늘 차례(연중 일수 기준 순환) → 며칠이면 전체를 한 바퀴 돈다.
+        srt = sorted(urls)
+        groups = [srt[k::max(1, len(srt) // sample)] for k in range(max(1, len(srt) // sample))]
+        urls = groups[__import__("datetime").date.today().toordinal() % len(groups)]
     if limit:
         urls = urls[:limit]
     if not urls:
@@ -506,6 +511,8 @@ def main() -> int:
     ap.add_argument("--mode", choices=["render", "serp", "feeds", "lighthouse"],
                     default="render")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--sample", type=int, default=0,
+                    help="render: visit only ~N rotating pages today (full sweep: omit; used on weekdays to cut load on the site)")
     ap.add_argument("--strict", action="store_true",
                     help="serp: fail on blocked/error rows")
     ap.add_argument("--write-baseline", action="store_true")
@@ -514,7 +521,7 @@ def main() -> int:
     ap.add_argument("--lighthouse-dir", default=str(OUT_DIR))
     args = ap.parse_args()
     if args.mode == "render":
-        return run_render(args.limit, args.write_baseline, args.channel)
+        return run_render(args.limit, args.write_baseline, args.channel, args.sample)
     if args.mode == "serp":
         return run_serp(args.limit, args.strict, args.channel)
     if args.mode == "feeds":
