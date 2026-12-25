@@ -62,6 +62,16 @@ class TestGoLinks(unittest.TestCase):
         for code in (403, 429, 503):
             self.assertEqual(self.run_check(outside=code), "unchecked")
 
+    def test_outside_2xx_is_ok(self):
+        for code in (200, 202, 204):
+            self.assertEqual(self.run_check(outside=code), "ok")
+
+    def test_http0_on_known_blocking_host_is_unchecked(self):
+        out = "https://www.happycampus.com/form-doc/39367616/"
+        self.assertEqual(self.run_check(ours=(302, out), outside=0, expected=out), "unchecked")
+        self.assertEqual(self.run_check(ours=(302, out), outside=404, expected=out), "error")
+        self.assertEqual(self.run_check(ours=(302, out), outside=500, expected=out), "error")
+
     def test_outside_gone_is_error(self):
         for code in (404, 410, 500, 0):
             self.assertEqual(self.run_check(outside=code), "error")
