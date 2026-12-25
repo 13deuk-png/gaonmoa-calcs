@@ -39,6 +39,9 @@ NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 GO_PREFIX = f"https://{HOST}/go/"
 GO_LINKS = Path(__file__).resolve().parent / "go_links.txt"
 BLOCKED_CODES = (401, 403, 429, 503)
+# Outside hosts that drop/timeout GitHub runner IPs (verified to work from a
+# normal network). Only a network-level failure (HTTP 0) is softened for them.
+BOT_BLOCKING_HOSTS = ("happycampus.com",)
 
 
 def fetch(url: str, timeout: float = 20.0):
@@ -102,12 +105,19 @@ def check_go_link(url: str, expected):
     code, _ = fetch(location)
     if code in BLOCKED_CODES:
         return "unchecked", f"outside site blocked automated access: HTTP {code} {location}"
-    if code != 200:
-        code, _ = fetch_retry(location)
-    if code == 200:
+    if not 200 <= code < 300:
+        for _ in range(2):
+            time.sleep(3)
+            code, _ = fetch(location)
+            if 200 <= code < 300 or code in BLOCKED_CODES:
+                break
+    if 200 <= code < 300:
         return "ok", ""
     if code in BLOCKED_CODES:
         return "unchecked", f"outside site blocked automated access: HTTP {code} {location}"
+    host = urlparse(location).netloc.lower()
+    if code == 0 and any(host == h or host.endswith("." + h) for h in BOT_BLOCKING_HOSTS):
+        return "unchecked", f"outside site unreachable from runner (HTTP 0, known bot-blocking host): {location}"
     return "error", f"outside HTTP {code} {location}"
 
 
